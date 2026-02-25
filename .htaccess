@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Redirect direct access to index.php to /home
+RewriteCond %{THE_REQUEST} /index\.php [NC]
+RewriteRule ^index\.php$ /home [R=301,L]
+
+# Rewrite 'home' to index.php
+RewriteRule ^home$ index.php [L]
+
+# Remove .php extension from all other pages
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [L]
